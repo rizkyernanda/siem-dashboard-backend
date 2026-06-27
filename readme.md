@@ -51,15 +51,18 @@ Instruksi instalasi lengkap tersedia di [SETUP.md](./SETUP.md).
 
 ## Limitations
 
-- Highlighted IP activity belum memiliki pagination.
 - API belum menggunakan authentication dan authorization.
-- Belum tersedia automated test suite.
-- Elasticsearch initializer berisi sample data untuk kebutuhan development.
+- CORS masih mengizinkan request dari semua origin.
+- API belum memiliki rate limiting untuk membatasi request berlebihan.
+- Security dan TLS Elasticsearch dinonaktifkan untuk kebutuhan local
+  development.
 
 ## Future Improvements
 
 - Menambahkan authentication dan role-based authorization.
-- Menambahkan pagination pada highlighted IP activity.
-- Menambahkan unit, integration, dan end-to-end tests.
+- Membatasi CORS menggunakan allowlist origin yang dipercaya.
+- Menambahkan rate limiting pada endpoint API.
+- Mengaktifkan authentication dan TLS untuk Elasticsearch pada environment
+  production.
 - Menambahkan migration history dan rollback.
-- Menambahkan logging terstruktur, metrics, dan tracing.
+- Menambahkan structured logging dan security audit log.
