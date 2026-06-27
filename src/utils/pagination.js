@@ -1,6 +1,9 @@
-const env = require("../config/env");
 const HttpError = require("./httpError");
 const httpStatusCode = require("./httpStatusCode");
+
+const DEFAULT_PAGE = 1;
+const DEFAULT_LIMIT = 20;
+const MAX_LIMIT = 100;
 
 function parsePositiveInteger(value, fallback, fieldName) {
   if (value === undefined) {
@@ -19,13 +22,13 @@ function parsePositiveInteger(value, fallback, fieldName) {
 }
 
 function parsePagination(query) {
-  const page = parsePositiveInteger(query.page, 1, "page");
+  const page = parsePositiveInteger(query.page, DEFAULT_PAGE, "page");
   const requestedLimit = parsePositiveInteger(
     query.limit,
-    env.defaultPageLimit,
+    DEFAULT_LIMIT,
     "limit"
   );
-  const limit = Math.min(requestedLimit, env.maxPageLimit);
+  const limit = Math.min(requestedLimit, MAX_LIMIT);
   const from = (page - 1) * limit;
 
   return {
@@ -36,5 +39,8 @@ function parsePagination(query) {
 }
 
 module.exports = {
+  DEFAULT_PAGE,
+  DEFAULT_LIMIT,
+  MAX_LIMIT,
   parsePagination
 };

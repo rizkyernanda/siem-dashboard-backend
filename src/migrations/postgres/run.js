@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const db = require("../config/postgres");
+const db = require("../../config/connections/postgres");
 
 async function runMigrations() {
   const migrationDir = __dirname;

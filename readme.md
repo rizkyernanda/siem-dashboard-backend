@@ -1,61 +1,65 @@
 # SIEM Backend API
 
-## Menjalankan Project
+Backend API untuk mini Security Information and Event Management (SIEM)
+dashboard. Aplikasi menggabungkan metadata aset dari PostgreSQL dengan alert
+keamanan dari Elasticsearch.
 
-### 1. Pastikan kebutuhan berikut tersedia
+## Fitur
 
-- Node.js 20 atau lebih baru
-- npm
-- Docker dan Docker Compose
+- Filter alert berdasarkan departemen dan tingkat risiko aset.
+- Menampilkan lima aset yang paling sering menjadi target.
+- Mengelola daftar highlighted IP.
+- Menampilkan aktivitas alert dari highlighted IP.
+- Memeriksa koneksi PostgreSQL dan Elasticsearch.
+- Dokumentasi API menggunakan Swagger.
 
-### 2. Install dependency
+## Menjalankan Aplikasi
+
+Pastikan Node.js 20+, npm, Docker, dan Docker Compose sudah tersedia.
 
 ```bash
 npm install
-```
-
-### 3. Buat file environment
-
-```bash
-cp .env
-```
-
-### 4. Jalankan PostgreSQL, Elasticsearch, dan Kibana
-
-```bash
+cp .env.example .env
 docker compose up -d
-```
-
-### 5. Jalankan migrasi database
-
-```bash
 npm run migrate
-```
-
-### 6. Jalankan API
-
-Mode development:
-
-```bash
 npm run dev
 ```
 
-Mode biasa:
-
-```bash
-npm start
-```
-
-### 7. Buka aplikasi
+Aplikasi dapat diakses melalui:
 
 - API: `http://localhost:3000`
-- Swagger: `http://localhost:3000/api-docs`
+- Swagger UI: `http://localhost:3000/api-docs`
 - Kibana: `http://localhost:5601`
 
-## Menghentikan Project
+Instruksi instalasi lengkap tersedia di [SETUP.md](./SETUP.md).
 
-Hentikan API dengan `Ctrl+C`, kemudian hentikan container:
+## Assumptions
 
-```bash
-docker compose down
-```
+- PostgreSQL menjadi sumber data aset internal dan highlighted IP.
+- Elasticsearch menjadi sumber data alert keamanan.
+- Nilai `department` dan `risk` dicocokkan secara exact match.
+- Infrastruktur lokal dijalankan menggunakan Docker Compose.
+
+## Trade-offs
+
+- Filter alert mengambil IP aset dari PostgreSQL terlebih dahulu, kemudian
+  menggunakannya dalam Elasticsearch `terms` query. Pendekatan ini sederhana,
+  tetapi menghasilkan dua operasi data.
+- Agregasi top targeted assets dilakukan oleh Elasticsearch agar penghitungan
+  tidak dilakukan di memory aplikasi.
+- Migration menggunakan SQL idempotent sederhana tanpa migration history table.
+
+## Limitations
+
+- Highlighted IP activity belum memiliki pagination.
+- API belum menggunakan authentication dan authorization.
+- Belum tersedia automated test suite.
+- Elasticsearch initializer berisi sample data untuk kebutuhan development.
+
+## Future Improvements
+
+- Menambahkan authentication dan role-based authorization.
+- Menambahkan pagination pada highlighted IP activity.
+- Menambahkan unit, integration, dan end-to-end tests.
+- Menambahkan migration history dan rollback.
+- Menambahkan logging terstruktur, metrics, dan tracing.

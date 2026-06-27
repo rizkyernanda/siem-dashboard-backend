@@ -4,14 +4,11 @@
   "description": "Mini SIEM dashboard backend API using Express, PostgreSQL, and Elasticsearch.",
   "main": "src/server.js",
   "scripts": {
-    "prestart": "node scripts/check-node-version.js",
     "start": "node src/server.js",
-    "predev": "node scripts/check-node-version.js",
     "dev": "nodemon src/server.js",
-    "premigrate": "node scripts/check-node-version.js",
-    "migrate": "node src/migrations/run.js",
-    "precheck": "node scripts/check-node-version.js",
-    "check": "node --check src/server.js && node --check src/app.js && node --check src/migrations/run.js"
+    "migrate": "node src/migrations/postgres/run.js",
+    "migrate:elasticsearch": "docker compose run --rm es-initializer",
+    "check": "node --check src/server.js && node --check src/app.js && node --check src/migrations/postgres/run.js"
   },
   "keywords": [
     "express",
@@ -22,7 +19,7 @@
   "author": "",
   "license": "MIT",
   "engines": {
-    "node": ">=25"
+    "node": ">=20"
   },
   "dependencies": {
     "@elastic/elasticsearch": "^8.13.1",

@@ -50,7 +50,7 @@ services:
     depends_on:
       - elasticsearch
     volumes:
-      - ./init-es:/scripts
+      - ./src/migrations/elasticsearch:/scripts:ro
     entrypoint: ["sh", "/scripts/setup-es.sh"]
     networks:
       - siem-network

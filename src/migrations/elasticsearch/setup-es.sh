@@ -5,6 +5,11 @@ until curl -s http://elasticsearch:9200/_cluster/health | grep -q '"status":"gre
     sleep 2
 done
 
+if curl -fsS http://elasticsearch:9200/security-alerts >/dev/null; then
+    echo "Index security-alerts sudah tersedia. Initializer dilewati."
+    exit 0
+fi
+
 echo "Elasticsearch siap! Membuat index security-alerts..."
 
 curl -X PUT "http://elasticsearch:9200/security-alerts" -H 'Content-Type: application/json' -d'

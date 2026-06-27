@@ -36,19 +36,6 @@ async function listHighlightedIps() {
   return result.rows.map(mapHighlightedIp);
 }
 
-async function listHighlightedIpsById(id) {
-  const result = await db.query(
-    `
-      SELECT id, ip_address, label, notes, created_at, updated_at
-      FROM highlighted_ips
-      WHERE id = $1
-    `,
-    [id]
-  );
-
-  return result.rows;
-}
-
 async function updateHighlightedIp(id, payload) {
   const result = await db.query(
     `
@@ -92,7 +79,6 @@ async function getHighlightedIpAddresses() {
 module.exports = {
   createHighlightedIp,
   listHighlightedIps,
-  listHighlightedIpsById,
   updateHighlightedIp,
   deleteHighlightedIp,
   getHighlightedIpAddresses

@@ -14,9 +14,6 @@ const getAlerts = async (payload) => {
     };
 
     const result = await alertService.getFilteredAlerts(filters, pagination);
-    if (!result) {
-      throwInternalServerError(null, "Failed to get alert logs");
-    }
 
     if (result.data.length === 0) {
       throwDataNotFound("Alert logs not found");
@@ -38,9 +35,6 @@ const getAlerts = async (payload) => {
 const getTopTargetedAssets = async () => {
   try {
     const data = await alertService.getTopTargetedAssets();
-    if (!data) {
-      throwInternalServerError(null, "Failed to get top targeted assets");
-    }
 
     if (data.length === 0) {
       throwDataNotFound("Top targeted assets not found");

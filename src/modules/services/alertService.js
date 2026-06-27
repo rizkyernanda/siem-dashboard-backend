@@ -1,5 +1,6 @@
 const elasticsearch = require("../../config/connections/elasticsearch");
 const env = require("../../config/env");
+const { MAX_LIMIT } = require("../../utils/pagination");
 const assetService = require("./assetService");
 
 function mapAlertHit(hit) {
@@ -91,7 +92,7 @@ async function searchAlertsBySourceIps(sourceIps) {
 
   const result = await elasticsearch.search({
     index: env.alertIndex,
-    size: env.maxPageLimit,
+    size: MAX_LIMIT,
     track_total_hits: true,
     sort: [{ timestamp: { order: "desc" } }],
     query: {

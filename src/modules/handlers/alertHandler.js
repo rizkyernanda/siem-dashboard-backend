@@ -1,63 +1,45 @@
-const wrapper = require("../../utils/apiResponse");
-const validator = require("../../utils/payloadValidator");
+const {
+  successResponse,
+  errorResponse
+} = require("../../utils/apiResponse");
+const { isValidPayload } = require("../../utils/payloadValidator");
 const httpStatusCode = require("../../utils/httpStatusCode");
 const alertController = require("../controllers/alertController");
 const alertValidator = require("../../validators/alertValidator");
 
 const getAlerts = async (req, res) => {
-  const payload = req.query;
-  const validatePayload = validator.isValidPayload(
-    payload,
-    alertValidator.getAlerts
+  const validation = isValidPayload(req.query, alertValidator.getAlerts);
+
+  if (validation.err) {
+    return errorResponse(
+      res,
+      "Get alert logs",
+      validation.statusCode,
+      validation.data
+    );
+  }
+
+  const result = await alertController.getAlerts(validation.data);
+
+  return successResponse(
+    res,
+    "Get alert logs",
+    result.data,
+    result.meta,
+    httpStatusCode.OK
   );
-  const postRequest = async (result) => {
-    if (result.err) {
-      return result;
-    }
-
-    return alertController.getAlerts(result.data);
-  };
-  const sendResponse = async (result) => {
-    result.err
-      ? wrapper.response(res, "fail", result, "Get alert logs")
-      : wrapper.response(
-          res,
-          "success",
-          result,
-          "Get alert logs",
-          httpStatusCode.OK
-        );
-  };
-
-  return sendResponse(await postRequest(validatePayload));
 };
 
 const getTopTargetedAssets = async (req, res) => {
-  const payload = req.query;
-  const validatePayload = {
-    err: false,
-    data: payload
-  };
-  const postRequest = async (result) => {
-    if (result.err) {
-      return result;
-    }
+  const result = await alertController.getTopTargetedAssets();
 
-    return alertController.getTopTargetedAssets(result.data);
-  };
-  const sendResponse = async (result) => {
-    result.err
-      ? wrapper.response(res, "fail", result, "Get top targeted assets")
-      : wrapper.response(
-          res,
-          "success",
-          result,
-          "Get top targeted assets",
-          httpStatusCode.OK
-        );
-  };
-
-  return sendResponse(await postRequest(validatePayload));
+  return successResponse(
+    res,
+    "Get top targeted assets",
+    result.data,
+    result.meta,
+    httpStatusCode.OK
+  );
 };
 
 module.exports = {

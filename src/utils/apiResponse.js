@@ -7,11 +7,6 @@ function successResponse(
   meta,
   statusCode = httpStatusCode.OK
 ) {
-  if (typeof meta === "number") {
-    statusCode = meta;
-    meta = undefined;
-  }
-
   return res.status(statusCode).json({
     success: true,
     status_code: statusCode,
@@ -35,33 +30,7 @@ function errorResponse(
   });
 }
 
-function response(
-  res,
-  status,
-  result,
-  message,
-  statusCode = httpStatusCode.INTERNAL_SERVER_ERROR
-) {
-  if (status === "success") {
-    return successResponse(
-      res,
-      message,
-      result.data,
-      result.meta,
-      statusCode
-    );
-  }
-
-  return errorResponse(
-    res,
-    message,
-    result.statusCode || statusCode,
-    result.data || result.details
-  );
-}
-
 module.exports = {
   successResponse,
-  errorResponse,
-  response
+  errorResponse
 };

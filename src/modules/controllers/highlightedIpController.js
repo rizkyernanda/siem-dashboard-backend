@@ -21,9 +21,6 @@ async function createHighlightedIp(payload) {
 async function listHighlightedIps() {
   try {
     const data = await highlightedIpService.listHighlightedIps();
-    if (!data) {
-      throwInternalServerError(null, "Failed to get highlighted IP list");
-    }
 
     return {
       data,
@@ -39,18 +36,10 @@ async function listHighlightedIps() {
 async function updateHighlightedIp(payload) {
   try {
     const { id, ...body } = payload;
-
-    const checkData = await highlightedIpService.listHighlightedIpsById(id);
-    if (!checkData) {
-      throwInternalServerError(null, "Failed to check highlighted IP by ID");
-    }
-    if (checkData.length === 0) {
-      throwDataNotFound("ID from Highlighted IP is not found");
-    }
-
     const data = await highlightedIpService.updateHighlightedIp(id, body);
+
     if (!data) {
-      throwInternalServerError(null, "Failed to update highlighted IP");
+      throwDataNotFound("Highlighted IP not found");
     }
 
     return { data };
@@ -61,18 +50,10 @@ async function updateHighlightedIp(payload) {
 
 async function deleteHighlightedIp(payload) {
   try {
-    const id = payload.id
-    const checkData = await highlightedIpService.listHighlightedIpsById(id);
-    if (!checkData) {
-      throwInternalServerError(null, "Failed to check highlighted IP by ID");
-    }
-    if (checkData.length === 0) {
-      throwDataNotFound("ID from Highlighted IP is not found");
-    }
+    const deleted = await highlightedIpService.deleteHighlightedIp(payload.id);
 
-    const deleted = await highlightedIpService.deleteHighlightedIp(id);
     if (!deleted) {
-      throwInternalServerError(null, "Failed to delete highlighted IP");
+      throwDataNotFound("Highlighted IP not found");
     }
 
     return {};
@@ -85,20 +66,7 @@ async function getHighlightedIpActivity() {
   try {
     const sourceIps =
       await highlightedIpService.getHighlightedIpAddresses();
-    if (!sourceIps) {
-      throwInternalServerError(
-        null,
-        "Failed to get highlighted IP activity"
-      );
-    }
-
     const result = await alertService.searchAlertsBySourceIps(sourceIps);
-    if (!result) {
-      throwInternalServerError(
-        null,
-        "Failed to get highlighted IP activity"
-      );
-    }
 
     if (result.data.length === 0) {
       throwDataNotFound("Highlighted IP activity not found");

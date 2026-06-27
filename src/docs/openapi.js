@@ -1,4 +1,9 @@
 const env = require("../config/env");
+const {
+  DEFAULT_PAGE,
+  DEFAULT_LIMIT,
+  MAX_LIMIT
+} = require("../utils/pagination");
 
 function jsonResponse(description, schemaName, example) {
   return {
@@ -143,7 +148,7 @@ const openApiSpec = {
             schema: {
               type: "integer",
               minimum: 1,
-              example: 1
+              example: DEFAULT_PAGE
             }
           },
           {
@@ -153,8 +158,8 @@ const openApiSpec = {
             schema: {
               type: "integer",
               minimum: 1,
-              maximum: env.maxPageLimit,
-              example: env.defaultPageLimit
+              maximum: MAX_LIMIT,
+              example: DEFAULT_LIMIT
             }
           }
         ],
@@ -338,7 +343,7 @@ const openApiSpec = {
         tags: ["Highlighted IPs"],
         summary: "Update highlighted IP",
         description:
-          "At least one of ip_address, label, or notes must be provided. A missing record is currently returned as an update failure.",
+          "At least one of ip_address, label, or notes must be provided.",
         parameters: [
           {
             $ref: "#/components/parameters/HighlightedIpId"
@@ -398,9 +403,9 @@ const openApiSpec = {
             ])
           ),
           404: jsonResponse(
-            "The new IP address by ID is not found",
+            "Highlighted IP was not found",
             "ErrorResponse",
-            errorExample(404, "ID from Highlighted IP is not found")
+            errorExample(404, "Highlighted IP not found")
           ),
           409: jsonResponse(
             "The new IP address is already highlighted",
@@ -408,7 +413,7 @@ const openApiSpec = {
             errorExample(409, "Data already exists")
           ),
           500: jsonResponse(
-            "Highlighted IP update failed or the record does not exist",
+            "Highlighted IP update failed",
             "ErrorResponse",
             errorExample(500, "Failed to update highlighted IP")
           )
@@ -417,8 +422,6 @@ const openApiSpec = {
       delete: {
         tags: ["Highlighted IPs"],
         summary: "Delete highlighted IP",
-        description:
-          "A missing record is currently returned as a deletion failure.",
         parameters: [
           {
             $ref: "#/components/parameters/HighlightedIpId"
@@ -445,12 +448,12 @@ const openApiSpec = {
             ])
           ),
           404: jsonResponse(
-            "The Highlighted IP by ID is not found",
+            "Highlighted IP was not found",
             "ErrorResponse",
-            errorExample(404, "ID from Highlighted IP is not found")
+            errorExample(404, "Highlighted IP not found")
           ),
           500: jsonResponse(
-            "Highlighted IP deletion failed or the record does not exist",
+            "Highlighted IP deletion failed",
             "ErrorResponse",
             errorExample(500, "Failed to delete highlighted IP")
           )
@@ -664,7 +667,7 @@ const openApiSpec = {
               limit: {
                 type: "integer",
                 minimum: 1,
-                maximum: env.maxPageLimit
+                maximum: MAX_LIMIT
               }
             }
           },
