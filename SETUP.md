@@ -24,7 +24,7 @@ Kibana : `5601`
 
 ```bash
 git clone <repository-url>
-cd siem-dashboard
+cd siem-dashboard-backend
 ```
 
 Ganti `<repository-url>` dengan URL public GitHub repository.
@@ -50,7 +50,7 @@ cp .env.example .env
 ```
 
 Isi seluruh nilai konfigurasi pada file `.env` sesuai environment lokal.
-Jangan menyimpan credential atau secret di `.env.example`.
+Gunakan `.env.example` sebagai template environment lokal.
 
 ## 5. Start Infrastructure
 

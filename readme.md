@@ -22,6 +22,7 @@ npm install
 cp .env.example .env
 docker compose up -d
 npm run migrate
+npm run migrate:elasticsearch
 npm run dev
 ```
 
